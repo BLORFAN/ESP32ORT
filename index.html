@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contrôle Caméra ESP32</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #videoStream {
+            width: 100%;
+            max-width: 640px;
+            border: 2px solid #333;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .footer {
+            margin-top: 20px;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contrôle Caméra ESP32</h1>
+        <div class="connection">
+            <input type="text" id="ipAddress" placeholder="IP de la caméra" value="192.168.1.100">
+            <button onclick="connect()">Connecter</button>
+        </div>
+        <div class="video-container">
+            <img id="videoStream" src="" alt="Flux vidéo">
+        </div>
+        <div class="controls">
+            <button onclick="startStream()">Démarrer Stream</button>
+            <button onclick="stopStream()">Arrêter Stream</button>
+            <button onclick="capture()">Prendre Photo</button>
+        </div>
+        <div class="footer">
+            <p>Dr.BLORFAN 2025/2026 Lycée ORT</p>
+        </div>
+    </div>
+
+    <script>
+        function connect() {
+            const ip = document.getElementById('ipAddress').value;
+            alert('Connecté à: ' + ip);
+        }
+        
+        function startStream() {
+            const ip = document.getElementById('ipAddress').value;
+            document.getElementById('videoStream').src = 'http://' + ip + '/stream';
+        }
+        
+        function stopStream() {
+            document.getElementById('videoStream').src = '';
+        }
+        
+        function capture() {
+            const ip = document.getElementById('ipAddress').value;
+            window.open('http://' + ip + '/capture', '_blank');
+        }
+    </script>
+</body>
+</html>
